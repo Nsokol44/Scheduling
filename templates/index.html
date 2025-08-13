@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Schedjewel</title></head>
+<body>
+<h2>Hey Homie, Create a New Group or Join One</h2>
+<p> If you are joining, your group leader should have sent you a code</p>
+<form method="POST">
+    <input type="text" name="group_name" placeholder="Group Name" required>
+    <button type="submit">Create</button>
+</form>
+<hr>
+<a href="{{ url_for('join') }}">Join Existing Group</a>
+</body>
+</html>

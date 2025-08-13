@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<head><title>Group Created</title></head>
+<body>
+<h2>Group Created!</h2>
+<p>Invite Code: <strong>{{ group_code }}</strong></p>
+<p>Share this code with your players so they can join.</p>
+<a href="{{ url_for('availability_form', group_code=group_code) }}">Go to Availability Form</a>
+</body>
+</html>

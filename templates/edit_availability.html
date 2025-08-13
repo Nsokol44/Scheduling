@@ -1,0 +1,23 @@
+<h2>Edit Availability for {{ entry['username'] }}</h2>
+
+<h3>Current Slots</h3>
+<ul>
+{% for slot in entry['slots'].split(',') if slot %}
+    <li>
+        {{ slot }}
+        <form method="POST" style="display:inline;">
+            <input type="hidden" name="delete_slot" value="{{ slot }}">
+            <button type="submit">Delete</button>
+        </form>
+    </li>
+{% endfor %}
+</ul>
+
+<hr>
+<h3>Add a New Slot</h3>
+<form method="POST">
+    <input type="datetime-local" name="new_slot">
+    <button type="submit">Add Time</button>
+</form>
+
+<p><a href="{{ url_for('results', group_code=group['invite_code'], email=entry['email']) }}">Back to Results</a></p>

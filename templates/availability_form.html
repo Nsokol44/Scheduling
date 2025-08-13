@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head><title>Availability for {{ group['name'] }}</title></head>
+<body>
+<h2>Submit Your Availability - {{ group['name'] }}</h2>
+<form method="POST">
+    <input type="text" name="username" placeholder="Your Name" required><br><br>
+    <input type="email" name="email" placeholder="Your Email" required><br><br>
+    
+    <label for="datetime">Select Dates & Times You're Available</label><br>
+    <input type="datetime-local" name="datetime_slot" required>
+    <button type="button" id="add-slot">Add More</button>
+    
+    <div id="slot-list"></div>
+    
+    <input type="hidden" name="slots" id="slots">
+    <br>
+    <button type="submit">Submit Availability</button>
+</form>
+
+<script>
+const addBtn = document.getElementById('add-slot');
+const slotListDiv = document.getElementById('slot-list');
+const slotsInput = document.getElementById('slots');
+
+let slots = [];
+
+addBtn.addEventListener('click', () => {
+    const input = document.createElement('input');
+    input.type = 'datetime-local';
+    input.name = 'datetime_slot';
+    slotListDiv.appendChild(input);
+    slotListDiv.appendChild(document.createElement('br'));
+});
+
+document.querySelector('form').addEventListener('submit', e => {
+    // Collect all datetime_slot inputs into slots hidden input as comma-separated strings
+    const values = Array.from(document.querySelectorAll('input[name="datetime_slot"]'))
+                        .map(i => i.value)
+                        .filter(v => v !== '')
+                        .join(',');
+    slotsInput.value = values;
+});
+</script>
+
+<a href="{{ url_for('results', group_code=group['invite_code']) }}">View Results</a>
+</body>
+</html>

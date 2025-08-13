@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Join Group</title></head>
+<body>
+<h2>Join a Group</h2>
+{% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+<form method="POST">
+    <input type="text" name="invite_code" placeholder="Invite Code" required>
+    <button type="submit">Join</button>
+</form>
+</body>
+</html>
